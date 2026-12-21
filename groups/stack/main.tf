@@ -1,6 +1,6 @@
 provider "aws" {
   region  = var.aws_region
-  version = "~> 2.32.0"
+  version = "3.76.1"
 }
 
 terraform {
@@ -67,6 +67,8 @@ data "terraform_remote_state" "services-stack-configs" {
 }
 
 provider "vault" {
+  version = "5.14.0"
+
   auth_login {
     path = "auth/userpass/login/${var.vault_username}"
     parameters = {
